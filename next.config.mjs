@@ -7,6 +7,10 @@ export default {
     return [
       { source: '/index.html', destination: '/', permanent: true },
       { source: `/:pagina(${PAGINAS}).html`, destination: '/:pagina', permanent: true },
+      // Ocultas por ahora (1 dic 2026): Tarot y las clases gratis llevan a una página activa. Las de gracias y replay (/clase-*/gracias, /clase-*/replay) siguen funcionando.
+      { source: '/tarot', destination: '/', permanent: false },
+      { source: '/clase-tarot', destination: '/', permanent: false },
+      { source: '/clase-pendulo', destination: '/pendulo', permanent: false },
     ];
   },
   async headers() {
