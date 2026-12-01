@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es" data-theme="light"><head><meta charset="utf-8"><meta name="color-scheme" content="light"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Casa Muladhara · Karen Oyarce</title><meta name="description" content="Terapia de Radiestesia y Sanación del Alma, formaciones de Péndulo Hebreo y Terapeuta Holística Integral, y contacto con Karen Oyarce, Casa Muladhara.">
+<title>Casa Muladhara · Karen Oyarce</title><meta name="description" content="Terapia de Radiestesia y Sanación del Alma, formación de Péndulo Hebreo y formación de terapeutas, y contacto con Karen Oyarce, Casa Muladhara.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#fffdf6"><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -49,7 +49,7 @@ html,body{margin:0}body{background:#f6f4ef;font-family:"Google Sans Flex",system
   </defs>
 </svg>
 <main class="lk">
-  <div class="lk-top"><span class="lk-logo" role="img" aria-label="Casa Muladhara"><svg><use href="#mark"/></svg></span><h1>Casa Muladhara</h1><p>Karen Oyarce · Escuela de formación holística</p></div>
+  <div class="lk-top"><span class="lk-logo" role="img" aria-label="Casa Muladhara"><svg><use href="#mark"/></svg></span><h1>Casa Muladhara</h1><p>Karen Oyarce</p></div>
 
   <div class="lk-sec"><p class="lk-rot">Terapias con Karen</p>
     <div class="lk-terapia">
@@ -66,25 +66,13 @@ html,body{margin:0}body{background:#f6f4ef;font-family:"Google Sans Flex",system
 
   <div class="lk-sec"><p class="lk-rot">Formaciones</p>
     <a class="lk-card" style="--c:#2b5443" href="/pendulo?utm_source=instagram&amp;utm_medium=bio&amp;utm_content=pendulo"><span class="ph" style="background-image:url(/assets/img/01f8e86fc0.webp);background-size:210%;background-position:88% 42%"></span><span><span class="k">Péndulo Hebreo · Nivel 1</span><b>Formación de Péndulo Hebreo</b><small>Desde cero, con Karen a tu lado</small></span><span class="go" aria-hidden="true">›</span></a>
-    <a class="lk-card" style="--c:#6b4f2e" href="/formacion?utm_source=instagram&amp;utm_medium=bio&amp;utm_content=formacion"><span class="ph" style="background-image:url(/assets/img/292ddf3bf0.webp)"></span><span><span class="k">Formación · 9 meses</span><b>Terapeuta Holística Integral</b><small id="lk-formacion">Inscripciones abiertas</small></span><span class="go" aria-hidden="true">›</span></a>
+    <a class="lk-card" style="--c:#6b4f2e" href="/formacion?utm_source=instagram&amp;utm_medium=bio&amp;utm_content=formacion"><span class="ph" style="background-image:url(/assets/img/292ddf3bf0.webp)"></span><span><span class="k">Formación · 9 meses</span><b>Fórmate como terapeuta</b><small>Un camino en vivo con Karen para aprender a acompañar a otras personas</small></span><span class="go" aria-hidden="true">›</span></a>
   </div>
 
   <div class="lk-sec"><a class="lk-wa" href="https://wa.me/56940044528?text=Hola%20Karen%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n" target="_blank" rel="noopener">Escríbele a Karen por WhatsApp</a></div>
 
   <p class="lk-pie">casamuladhara.com</p>
 </main>
-<script>
-// Fecha del próximo grupo de la formación: sale del Calendario (/api/formacion). Sin fecha (o si falla), queda "Inscripciones abiertas".
-(() => {
-  const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
-  const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
-  fetch('/api/formacion').then((r) => (r.ok ? r.json() : Promise.reject())).then(({ nextStart }) => {
-    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(nextStart || ''); if (!m) return;
-    const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
-    document.getElementById('lk-formacion').textContent = `Próximo grupo: ${DIAS[d.getUTCDay()]} ${d.getUTCDate()} de ${MESES[d.getUTCMonth()]}`;
-  }).catch(() => {});
-})();
-</script>
 <script src="/assets/js/landing/petalos.js"></script>
 <script src="/assets/js/landing/captacion.js"></script>
 <script src="/assets/js/landing/agendar.js" defer></script>
