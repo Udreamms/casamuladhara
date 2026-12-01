@@ -11,6 +11,7 @@ export default {
       { source: '/tarot', destination: '/', permanent: false },
       { source: '/clase-tarot', destination: '/', permanent: false },
       { source: '/clase-pendulo', destination: '/pendulo', permanent: false },
+      { source: '/sala', destination: '/', permanent: false },
     ];
   },
   async headers() {

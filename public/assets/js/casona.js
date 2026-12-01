@@ -621,8 +621,8 @@ export async function startCasona(canvas, state, onProgress = () => {}) {
     const live = textTex(1024, 320, (g, w, h) => {
       g.fillStyle = '#16201b'; g.fillRect(0, 0, w, h);
       g.fillStyle = '#e8735f'; g.beginPath(); g.arc(90, 90, 26, 0, 7); g.fill();
-      g.fillStyle = '#ece7d3'; g.font = '600 56px "Josefin Sans"'; g.textBaseline = 'middle'; g.fillText('SALA ABIERTA · EN VIVO', 140, 92);
-      g.fillStyle = '#f2c66d'; g.font = '64px Marcellus'; g.fillText('Martes 19:00 · Sábado 11:00', 70, 220);
+      g.fillStyle = '#ece7d3'; g.font = '600 56px "Josefin Sans"'; g.textBaseline = 'middle'; g.fillText('CASA MULADHARA', 140, 92);
+      g.fillStyle = '#f2c66d'; g.font = '64px Marcellus'; g.fillText('Escucha lo que tu alma necesita sanar', 70, 220);
     });
     plane(new THREE.MeshBasicMaterial({ map: live, color: new THREE.Color(1.2, 1.2, 1.2) }), 2.6, .81, -5.96, 6.6, -85.5, Math.PI / 2);
     // plantas colgantes
