@@ -5,8 +5,7 @@
   const CHILE = [CL, 'America/Punta_Arenas', 'Pacific/Easter'];
   const LIMPIEZA = 'Limpieza energética de espacios';
   const ORIENTACION = 'Llamada de orientación de la Formación'; // gratis, 20 minutos, online (se abre desde /formacion/gracias)
-  const TERAPIAS = ['Reiki', 'Radiestesia', 'Péndulo Hebreo', 'Registros Akáshicos', 'Vidas Pasadas', 'Niño Interior',
-    'Terapia Transgeneracional', 'Tarot Terapéutico y Evolutivo', LIMPIEZA];
+  const TERAPIAS = ['Radiestesia', 'Péndulo Hebreo', 'Vidas Pasadas', 'Niño Interior', 'Terapia Transgeneracional', LIMPIEZA];
   const miTz = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || CL; } catch { return CL; } })();
   const enChile = CHILE.includes(miTz);
   const hora = (ts, tz) => new Intl.DateTimeFormat('es', { timeZone: tz, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(ts);
@@ -212,7 +211,7 @@
     q('[name=terapia]').value = orient ? ORIENTACION : TERAPIAS.includes(terapia) ? terapia : '';
     // Llamada de orientación: sin elegir terapia ni modalidad (siempre online), con los datos de la postulante ya escritos
     q('[data-terapia-l]').hidden = orient; q('[data-mod]').hidden = orient;
-    q('[data-eyebrow]').textContent = orient ? 'Formación de Terapeuta Holístico' : 'Agendar sesión';
+    q('[data-eyebrow]').textContent = orient ? 'Formación en Radiestesia y Sanación del Alma' : 'Agendar sesión';
     q('[data-titulo]').textContent = orient ? 'Agenda tu llamada de orientación' : 'Reserva tu hora con Karen';
     q('[data-dur]').textContent = orient ? 'La llamada dura 20 minutos y es online, por Google Meet.' : 'Cada sesión dura entre 1 y 2 horas, según la terapia. Reservamos 2 horas para que Karen no se apure.';
     q('[data-aviso]').hidden = orient;

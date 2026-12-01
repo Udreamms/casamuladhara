@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es" data-theme="light"><head><meta charset="utf-8"><meta name="color-scheme" content="light"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Postula a la Formación de Terapeuta Holística Integral · Casa Muladhara</title><meta name="description" content="Postula a tu llamada de orientación gratuita de 20 minutos con Karen Oyarce y conoce la Formación de Terapeuta Holística Integral: 5 niveles en 9 meses, online en vivo.">
+<title>Postula a la Formación en Radiestesia y Sanación del Alma · Casa Muladhara</title><meta name="description" content="Postula a tu llamada de orientación gratuita de 20 minutos con Karen Oyarce y conoce la Formación en Radiestesia y Sanación del Alma con Péndulo Hebreo: 5 niveles en 6 meses, online en vivo.">
 <meta name="theme-color" content="#33251a"><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Josefin+Sans:wght@300;400;600&family=Mulish:wght@400;500;700&family=Fredoka:wght@500;600&display=swap">
@@ -69,8 +69,8 @@
 
 <section class="lp-hero hero-cream"><svg class="hero-motif" aria-hidden="true"><use href="#mark"/></svg><div class="wrap">
   <div>
-    <div class="karen"><img src="/assets/img/karen-circulo.webp" alt="Karen Oyarce Sáez, Maestra Holística"><span><b>Karen Oyarce Sáez</b>Maestra Holística · Método Casa Muladhara</span></div>
-    <h1>Postula a la Formación de Terapeuta Holística Integral</h1>
+    <div class="karen"><img src="/assets/img/karen-circulo.webp" alt="Karen Oyarce Sáez, Maestra de Radiestesia y Sanación del Alma"><span><b>Karen Oyarce Sáez</b>Maestra de Radiestesia y Sanación del Alma</span></div>
+    <h1>Postula a la Formación en Radiestesia y Sanación del Alma</h1>
     <p class="lede">Cuéntanos un poco de ti. Leemos cada postulación y te escribimos por WhatsApp para agendar una llamada de orientación, sin compromiso.</p>
     <div id="cta-hero"></div>
   </div>
@@ -94,7 +94,7 @@
     <small>Postular no te compromete a nada.</small>
     <small style="opacity:.8;font-size:.75rem">Al enviar aceptas que te contactemos por WhatsApp y correo para coordinar tu llamada.</small>
   </form>
-  <p style="text-align:center;margin-top:18px"><a href="https://wa.me/56940044528?text=Hola%20Karen%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n%20de%20la%20Formaci%C3%B3n%20de%20Terapeuta" target="_blank" rel="noopener" style="color:#6b4f2e;font-weight:700">¿Prefieres escribirnos? Habla con Karen por WhatsApp</a></p>
+  <p style="text-align:center;margin-top:18px"><a href="https://wa.me/56940044528?text=Hola%20Karen%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n%20de%20la%20Formaci%C3%B3n%20de%20Radiestesia%20y%20Sanaci%C3%B3n%20del%20Alma" target="_blank" rel="noopener" style="color:#6b4f2e;font-weight:700">¿Prefieres escribirnos? Habla con Karen por WhatsApp</a></p>
 </div></section>
 <section class="section tone-light" id="preguntas"><div class="wrap" style="max-width:860px">
   <div class="section-head"><h2>Preguntas frecuentes</h2></div>
@@ -116,7 +116,7 @@ fetch("/api/formacion").then(r=>r.ok?r.json():Promise.reject()).then(({nextStart
 const d=new Date(Date.UTC(+m[1],+m[2]-1,+m[3]));const f=D[d.getUTCDay()]+" "+d.getUTCDate()+" de "+M[d.getUTCMonth()];
 document.querySelectorAll("[data-next-start]").forEach(e=>e.textContent=f);document.querySelectorAll("[data-next-wrap]").forEach(e=>e.hidden=false);
 const c=new Date(d.getTime()-CIERRE_DIAS_ANTES*864e5).toISOString().slice(0,10);if(hoyChile<=c)return;
-const wa="https://wa.me/56940044528?text=Hola%20Karen%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n%20de%20la%20Formaci%C3%B3n%20de%20Terapeuta";
+const wa="https://wa.me/56940044528?text=Hola%20Karen%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n%20de%20la%20Formaci%C3%B3n%20de%20Radiestesia%20y%20Sanaci%C3%B3n%20del%20Alma";
 const msg='<p style="font-size:1.1rem;font-weight:700">Las postulaciones para el grupo del '+f+' cerraron. Escríbenos y te avisamos del próximo.</p><p style="margin-top:14px"><a class="btn" href="'+wa+'" target="_blank" rel="noopener">Escribir por WhatsApp</a></p>';
 const s=document.getElementById("postular");if(s)s.innerHTML='<div class="wrap" style="text-align:center">'+msg+'</div>'}).catch(()=>{})})()</script>
 <script src="/assets/js/landing/menu.js"></script>
