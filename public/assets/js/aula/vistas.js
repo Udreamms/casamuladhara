@@ -6,21 +6,21 @@ V.inicio=()=>{
   const lv=LEVELS[2],les=allLessons(lv)[9];
   return `
   <section class="hero"><svg class="motif"><use href="#mark"/></svg>
-    <div><span class="eyebrow">Escuela de Formación Holística</span>
+    <div><span class="eyebrow">Radiestesia y Sanación del Alma</span>
       <h2>Hola, ${esc(ME.name.split(' ')[0])}. ${resume.lv.status==='locked'?'Te damos la bienvenida.':'Hoy sigues en el Nivel '+resume.lv.n+'.'}</h2>
       <p>${CM.free?'Conoce el programa del Nivel 1 y cómo funciona la formación de cinco niveles.':resume.started?'Te quedaste en '+esc(resume.les.t)+'.':'Tu camino empieza en '+esc(resume.les.t)+'. Cuando marques una clase como vista, tu avance se guarda.'}</p>
       <div class="hero-actions">${CM.free?'<button class="btn btn-primary" data-open-level="pendulo">Ver el programa</button>':`<button class="btn btn-primary" data-open-lesson="${resume.lv.id},${resume.i},${resume.j}">${resume.started?'Continuar clase':'Comenzar'}</button>`}<button class="btn btn-ghost" data-go="calendario">Ver calendario</button></div></div>
     <div class="ring-wrap"><svg class="ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="${r}" fill="none" stroke="rgba(236,231,211,.15)" stroke-width="8"/><circle cx="60" cy="60" r="${r}" fill="none" stroke="#f2c66d" stroke-width="8" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-p/100)}" transform="rotate(-90 60 60)"/><text x="60" y="58" text-anchor="middle" font-family="Marcellus,Georgia,serif" font-size="26" fill="#ece7d3">${p}%</text><text x="60" y="76" text-anchor="middle" font-family="Josefin Sans,system-ui,sans-serif" font-size="7" letter-spacing="1.5" fill="#b9c4b5">DE TU FORMACIÓN</text></svg>
-      <span class="lbl">Camino a Terapeuta<br>Holístico Integral</span></div>
+      <span class="lbl">Camino a tu<br>certificación</span></div>
   </section>
-  ${CM.free&&GRATIS_GRUPOS.some(([g])=>gratisDe(g).length)?`<section class="card panel gr-banner"><div><span class="eyebrow">Empieza aquí</span><h3 style="font-size:1.35rem">Tus clases gratis</h3><p class="muted" style="margin:4px 0 0">Mira las clases de Péndulo Hebreo y de Tarot Terapéutico, sin costo.</p></div><button class="btn btn-primary" data-go="gratis">Ver clases gratis</button></section>`:''}
+  ${false&&CM.free&&GRATIS_GRUPOS.some(([g])=>gratisDe(g).length)?`<section class="card panel gr-banner"><div><span class="eyebrow">Empieza aquí</span><h3 style="font-size:1.35rem">Tus clases gratis</h3><p class="muted" style="margin:4px 0 0">Mira las clases de Péndulo Hebreo y de Tarot Terapéutico, sin costo.</p></div><button class="btn btn-primary" data-go="gratis">Ver clases gratis</button></section>`:''}
   ${CM.free?`<section class="card panel" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));align-items:center;gap:22px">
     ${CM.config.welcomeVideo?videoHTML(CM.config.welcomeVideo,'Bienvenida de la Maestra'):playerMsg('<span class="pill pres">Muy pronto</span><b style="font:400 clamp(1.1rem,2.6vw,1.6rem)/1.2 var(--f-display)">Un video de bienvenida de la Maestra</b>')}
     <div style="display:grid;gap:12px"><span class="eyebrow">Bienvenida</span><h3 style="font-size:1.35rem">Conoce la formación</h3><p class="muted" style="margin:0">La Maestra te cuenta qué vas a aprender en los cinco niveles y cómo funciona la formación. Revisa el programa del Nivel 1, preséntate en la comunidad y mira las próximas clases.</p><button class="btn btn-primary" style="justify-self:start" data-go="pagos">${CTA_TXT}</button></div></section>`:''}
   <section style="display:grid;gap:14px"><div class="panel-h"><h3 style="font-size:1.35rem">Tu camino de cinco niveles</h3><button class="link" data-go="formacion">Ver todo</button></div>${pathHTML()}</section>
   <div class="cols">
     <section class="card panel"><div class="panel-h"><h3>Próxima clase en vivo</h3><button class="link" data-go="calendario">Calendario</button></div>
-      ${(()=>{const a=upcomingLive()[0];if(!a)return '<p class="muted" style="font-size:.88rem">No hay clases en vivo programadas por ahora.</p>';const k=keyLesson(a.id);return `<div class="next-class">${liveDate(a)}<div class="t"><b>${esc(k?k.les.t:a.title)}</b><span>${fmtHour(a.start.toMillis())} a ${fmtHour(liveEnd(a))} · Nivel ${a.level} · con la Maestra Holística</span></div><div style="display:flex;gap:6px">${liveActs(a)}</div></div>`})()}
+      ${(()=>{const a=upcomingLive()[0];if(!a)return '<p class="muted" style="font-size:.88rem">No hay clases en vivo programadas por ahora.</p>';const k=keyLesson(a.id);return `<div class="next-class">${liveDate(a)}<div class="t"><b>${esc(k?k.les.t:a.title)}</b><span>${fmtHour(a.start.toMillis())} a ${fmtHour(liveEnd(a))} · Nivel ${a.level} · con la Maestra</span></div><div style="display:flex;gap:6px">${liveActs(a)}</div></div>`})()}
       <div class="panel-h" style="margin-top:6px"><h3>Conversaciones recientes</h3><button class="link" data-go="comunidad">Comunidad</button></div>
       <div>${POSTS.length?'':'<p class="muted" style="font-size:.88rem">Aún no hay conversaciones. Rompe el hielo en Comunidad.</p>'}${POSTS.slice(0,3).map(p=>`<div class="mini-post">${av(p)}<div style="min-width:0"><b>${esc(p.who)}</b>${p.karen?'<span class="tag-k">Maestra</span>':''}<p>${esc(p.txt)}</p></div></div>`).join('')}</div>
     </section>
@@ -47,7 +47,7 @@ V.gratis=()=>{
 };
 
 V.formacion=()=>`
-  <div class="view-head"><div><span class="eyebrow">Escuela de Formación Holística</span><h1>Mi formación</h1><p>Cinco niveles que te llevan a la certificación de Terapeuta Holístico Integral. Toca un nivel para ver sus clases, videos y materiales.</p></div>
+  <div class="view-head"><div><span class="eyebrow">Radiestesia y Sanación del Alma</span><h1>Mi formación</h1><p>Cinco niveles en 6 meses que te llevan a la certificación en Radiestesia y Sanación del Alma. Toca un nivel para ver sus clases, videos y materiales.</p></div>
   <div class="stat-row"><div><b>${totalPct()}%</b>avance total</div><div><b>${LEVELS.flatMap(allLessons).filter(l=>l.done).length}</b>clases vistas</div><div><b>${BADGES.filter(b=>b.earned).length}/${BADGES.length}</b>insignias</div></div></div>
   ${pathHTML()}
   <section style="display:grid;gap:14px">${LEVELS.map(lv=>`<article class="card panel" style="grid-template-columns:minmax(0,1fr) auto;align-items:center">
@@ -73,14 +73,14 @@ V.curso=()=>{
   <div class="player" style="max-width:900px"><svg class="motif"><use href="#mark"/></svg><div style="position:relative;display:grid;gap:12px;justify-items:center;text-align:center;padding:20px"><span class="pill bad" style="background:rgba(239,138,115,.2);color:#ffd2c7">Acceso pausado</span><b style="font:400 clamp(1.2rem,3vw,1.8rem)/1.2 var(--f-display)">${esc(les.t)}</b><span style="color:#b9c4b5;font-size:.9rem;max-width:30em">Esta clase vuelve a estar disponible en cuanto se registre el pago de tu cuota. No pierdes tu avance.</span><button class="btn btn-sm" style="background:#e9e4d0;color:#1f3f32" data-checkout="portal">Actualizar mi pago</button></div></div>`;
   const tabs=[['temas','Temas de la clase'],['materiales','Materiales'],['preguntas','Preguntas'],['notas','Mis notas']];
   const key=lv.id+'_'+mi+'_'+li;
-  const qa=(CM.questions[key]||[]).flatMap(q=>[{who:ME.name,ini:ME.ini,c:ME.c,photo:ME.photo,txt:q.text}].concat(q.reply?[{who:'Maestra Holística',karen:1,ini:'MH',txt:q.reply,reply:1}]:[]));
+  const qa=(CM.questions[key]||[]).flatMap(q=>[{who:ME.name,ini:ME.ini,c:ME.c,photo:ME.photo,txt:q.text}].concat(q.reply?[{who:'Maestra de Radiestesia y Sanación del Alma',karen:1,ini:'MH',txt:q.reply,reply:1}]:[]));
   const dur=toSec(les.len)||1;
   const si=isSl?Math.min(S.sl[key]||0,les.slides.length-1):0;
   const body={
     temas:isSl?`<ol class="chapters">${les.topics.map((c,i)=>`<li class="${si===i?'now':''}"><button data-slide="${i}"><span class="ts">${c.ts}</span><span><span class="ct">${esc(c.t)}</span>${c.d?`<span class="cd">${esc(c.d)}</span>`:''}</span></button></li>`).join('')}</ol>`:les.topics.length?`<ol class="chapters">${les.topics.map((c,i)=>`<li class="${curChapter(les)===i?'now':''}"><button data-seek="${toSec(c.ts)}"><span class="ts">${c.ts}</span><span><span class="ct">${esc(c.t)}</span>${c.d?`<span class="cd">${esc(c.d)}</span>`:''}</span></button></li>`).join('')}</ol>`:`<p class="muted">Los temas de esta clase se publican cuando se abre el nivel.</p>`,
     materiales:les.files.length?`<div class="files">${les.files.map(f=>fileHTML({...f,k:f.type})).join('')}</div>`:`<p class="muted">Esta clase no tiene materiales descargables.</p>`,
     preguntas:`<div class="qa">${qa.map(q=>`<div class="q ${q.reply?'reply':''}">${av(q)}<div class="bubble"><b>${esc(q.who)}</b>${q.karen?'<span class="tag-k">Maestra</span>':''}<p>${esc(q.txt)}</p></div></div>`).join('')||'<p class="muted">Aún no hay preguntas. Sé la primera.</p>'}
-      <form class="reply-form" id="qa-form"><input type="text" id="qa-in" placeholder="Escribe tu pregunta para la Maestra Holística" aria-label="Tu pregunta"><button class="btn btn-primary btn-sm">Enviar</button></form></div>`,
+      <form class="reply-form" id="qa-form"><input type="text" id="qa-in" placeholder="Escribe tu pregunta para la Maestra" aria-label="Tu pregunta"><button class="btn btn-primary btn-sm">Enviar</button></form></div>`,
     notas:`<textarea id="notes" placeholder="Tus apuntes de esta clase. Solo tú los ves.">${esc(CM.notes[key]||'')}</textarea><div><button class="btn btn-ghost btn-sm" id="save-notes">Guardar notas</button></div>`
   };
   return `
@@ -133,9 +133,9 @@ function curChapter(les){let k=0;les.topics.forEach((c,i)=>{if(toSec(c.ts)<=S.t)
 
 V.insignias=()=>{
   const earned=BADGES.filter(b=>b.earned).length;
-  return `<div class="view-head"><div><span class="eyebrow">Tus logros</span><h1>Insignias y certificados</h1><p>Cada nivel que completas te entrega una insignia. Con las ocho obtienes el certificado de Terapeuta Holístico Integral.</p></div>
+  return `<div class="view-head"><div><span class="eyebrow">Tus logros</span><h1>Insignias y certificados</h1><p>Cada nivel que completas te entrega una insignia. Con las de los cinco niveles obtienes el certificado de Radiestesia y Sanación del Alma.</p></div>
   <div class="stat-row"><div><b>${earned} de ${BADGES.length}</b>insignias</div><div><b>${totalPct()}%</b>hacia tu certificación</div></div></div>
-  <section class="cert-banner">${summitSVG()}<div><span class="eyebrow">Certificación final</span><h3>Terapeuta Holístico Integral</h3><p>Se emite al completar los cinco niveles, incluidas las cuatro especializaciones del Nivel 4.</p><div class="bar"><i style="width:${earned/BADGES.length*100}%"></i></div></div><button class="btn" id="cert-preview">Ver certificado</button></section>
+  <section class="cert-banner">${summitSVG()}<div><span class="eyebrow">Certificación final</span><h3>Radiestesia y Sanación del Alma</h3><p>Se emite al completar los cinco niveles, incluidas las cuatro especializaciones del Nivel 4.</p><div class="bar"><i style="width:${earned/BADGES.length*100}%"></i></div></div><button class="btn" id="cert-preview">Ver certificado</button></section>
   <section style="display:grid;gap:14px"><h3 style="font-size:1.3rem">Obtenidas</h3><div class="badges">${BADGES.filter(b=>b.earned).map(b=>`<button class="bdg" data-badge="${b.id}">${badgeSVG(b,1)}<b>${b.name}</b><small>${b.sub}</small><span class="pill done">Obtenida el ${b.earned}</span></button>`).join('')}</div></section>
   <section style="display:grid;gap:14px"><h3 style="font-size:1.3rem">Por ganar</h3><div class="badges">${BADGES.filter(b=>!b.earned).map(b=>`<button class="bdg off" data-badge="${b.id}">${badgeSVG(b,0)}<b>${b.name}</b><small>${b.sub}</small></button>`).join('')}</div></section>`;
 };
@@ -151,7 +151,7 @@ V.comunidad=()=>{
     <div style="display:grid;gap:14px;min-width:0">
       ${canWrite?`<form class="card composer" id="composer"><div class="top">${av({ini:ME.ini,c:ME.c,photo:ME.photo},1)}<textarea id="post-in" placeholder="Comparte algo en # ${ch.name}" aria-label="Nueva publicación"></textarea></div>
         <div class="act"><span class="muted" style="font-size:.78rem">Publicas como ${esc(ME.name)}</span><button class="btn btn-primary btn-sm">Publicar</button></div></form>`:''}
-      <div class="feed">${list.length?list.map(p=>`<article class="card post"><div class="post-h">${av(p)}<div><b>${esc(p.who)}</b>${p.karen?'<span class="tag-k">Maestra Holística</span>':''}<small>${p.when} · # ${ch.name}</small></div></div><p>${esc(p.txt)}</p>
+      <div class="feed">${list.length?list.map(p=>`<article class="card post"><div class="post-h">${av(p)}<div><b>${esc(p.who)}</b>${p.karen?'<span class="tag-k">Maestra de Radiestesia y Sanación del Alma</span>':''}<small>${p.when} · # ${ch.name}</small></div></div><p>${esc(p.txt)}</p>
         <div class="post-a"><button aria-pressed="${!!p.liked}" data-like="${p.i}"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>${p.likes}</button><button data-focus-reply="${p.i}"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>${p.replies.length} respuestas</button>${(p.mine||CM.isAdmin)?`<button data-delpost="${p.id}" style="margin-left:auto">Eliminar</button>`:''}</div>
         ${p.replies.length?`<div class="replies">${p.replies.map(r=>`<div class="q">${av(r)}<div class="bubble"><b>${esc(r.who)}</b>${r.karen?'<span class="tag-k">Maestra</span>':''}<p>${esc(r.txt)}</p></div></div>`).join('')}</div>`:''}
         ${canWrite?`<form class="reply-form" data-reply="${p.i}"><input type="text" id="r${p.i}" placeholder="Responder" aria-label="Responder"><button class="btn btn-ghost btn-sm">Enviar</button></form>`:''}</article>`).join(''):`<div class="card empty">Este canal se abre cuando comience el nivel. Mientras tanto, conversa en # General.</div>`}</div>
@@ -204,7 +204,7 @@ V.tienda=()=>`<section class="shop-hero"><svg class="motif"><use href="#mark"/><
 
 V.trabaja=()=>{
   const ck=on=>`<span class="chk ${on?'on':''}"></span>`;
-  const services=['Péndulo Hebreo','Limpieza de casas y espacios','Radiestesia y Sanación del Alma','Vidas pasadas','Terapia transgeneracional','Niño interior','Limpieza uterina','Tarot Terapéutico'];
+  const services=['Péndulo Hebreo','Limpieza de casas y espacios','Radiestesia y Sanación del Alma','Vidas pasadas','Terapia transgeneracional','Niño interior','Limpieza uterina'];
   return `<section class="job-hero"><svg class="motif"><use href="#mark"/></svg>
     <div style="position:relative"><span class="eyebrow">Bolsa de terapeutas</span><h2>Te formaste con nosotras. Ahora puedes atender en Casa Muladhara.</h2>
       <p>Cuando terminas tu formación puedes postular para ofrecer tus terapias como parte del equipo de Casa Muladhara, con el respaldo de Karen y de la Escuela.</p></div>
@@ -232,8 +232,8 @@ V.trabaja=()=>{
     </section>
     <section class="card panel"><h3>Requisitos</h3>
       <ul class="req">
-        <li>${ck(1)}<div>Ser alumna de la Escuela de Formación Holística<small>Cumplido</small></div></li>
-        <li>${ck(0)}<div>Certificación de Terapeuta Holístico Integral<small>Te faltan los niveles 3, 4 y 5. Puedes postular desde ya y la revisamos al terminar.</small></div></li>
+        <li>${ck(1)}<div>Ser alumna de la formación de Casa Muladhara<small>Cumplido</small></div></li>
+        <li>${ck(0)}<div>Certificación en Radiestesia y Sanación del Alma<small>Te faltan los niveles 3, 4 y 5. Puedes postular desde ya y la revisamos al terminar.</small></div></li>
         <li>${ck(0)}<div>Conversación y práctica con Karen<small>Se coordina después de postular</small></div></li>
       </ul>
       <button class="link" style="justify-self:start" data-go="insignias">Ver mi avance hacia la certificación</button>
@@ -246,6 +246,14 @@ V.pagos=()=>{
   const full=S.plan==='completo',cuotas=S.plan==='mensual',noplan=S.plan==='none',grant=Number(P.grantLevel)||0;
   const contado=cuotas?(total-paid)*55:total===9?449:total*55;
   const next=P.currentPeriodEnd&&P.currentPeriodEnd.toDate?fmtDay(P.currentPeriodEnd.toDate()):'';
+  // Desde dic 2026 la formación se paga con Karen por WhatsApp: $299.000 al contado o 6 cuotas de $55.000 (CLP). Quien ya tiene plan (Stripe, USD) sigue viendo el suyo.
+  if(noplan)return `<div class="view-head"><div><span class="eyebrow">Inscripción</span><h1>Radiestesia y Sanación del Alma</h1><p>Formación con Péndulo Hebreo: 6 meses y 5 niveles. Los niveles se abren a medida que avanzas.</p></div></div>
+  ${grant?`<div class="card panel" style="margin-bottom:18px"><p style="margin:0">Tienes <b>acceso permanente hasta el Nivel ${grant}</b>, que ya pagaste. Para seguir con los niveles siguientes, inscríbete en la formación.</p></div>`:''}
+  <div class="plans">
+    <article class="card plan"><span class="eyebrow">Al contado</span><div class="price">$299.000<small>CLP · un solo pago</small></div><ul><li>Un solo pago por toda la formación</li><li>Acceso hasta tu certificación</li></ul></article>
+    <article class="card plan"><span class="eyebrow">En cuotas</span><div class="price">$55.000<small>CLP al mes · 6 cuotas</small></div><ul><li>Una cuota cada mes durante la formación</li><li>Los niveles se abren a medida que avanzas</li></ul></article>
+  </div>
+  <section class="card panel"><p style="margin:0">Para inscribirte, escríbele a Karen por WhatsApp: te envía el link de pago y te abre las clases.</p><a class="btn btn-primary btn-sm" style="justify-self:start" href="https://wa.me/56972803407?text=${encodeURIComponent('Hola Karen, quiero inscribirme en la formación de Radiestesia y Sanación del Alma.')}" target="_blank" rel="noopener">Escribir a Karen por WhatsApp</a></section>`;
   return `<div class="view-head"><div><span class="eyebrow">Mi plan</span><h1>Mis pagos</h1><p>Una sola inscripción para la formación completa de cinco niveles. Los niveles se abren a medida que avanzas.</p></div></div>
   ${grant&&!full?`<div class="card panel" style="margin-bottom:18px"><p style="margin:0">Tienes <b>acceso permanente hasta el Nivel ${grant}</b>, que ya pagaste. ${cuotas?'Tus cuotas abren los niveles siguientes.':'Para seguir con los niveles siguientes, inscríbete en la formación.'}</p></div>`:''}
   <div class="plans">

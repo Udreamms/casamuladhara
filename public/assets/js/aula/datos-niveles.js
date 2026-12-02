@@ -207,7 +207,7 @@ const LEVELS=[
      DK('Repaso y cierre de la clase',[['n2quiz','Repaso: 12 preguntas'],['n2end','Cierre de la clase']],1),
      DK('Práctica final y entrega de insignia',[['n2pf1','Qué entregas'],['n2pf2','Tu recorrido'],['n2pf3','Envía tu ficha y recibe tu insignia']],1)]}
   ]},
- {n:3,id:'radiestesia',title:'Radiestesia y Sanación del Alma',mode:'live',dur:'8 clases · 2 meses · online en vivo',status:'progress',
+ {n:3,id:'radiestesia',title:'Radiestesia y Sanación del Alma',mode:'live',dur:'8 clases · meses 2 a 4 · online en vivo',status:'progress',
   desc:'Profundizas en la radiestesia terapéutica para trabajar el alma: memorias, emociones y patrones que se repiten.',
   modules:[
    {title:'Clase 1 · Fundamentos de la radiestesia y activación del péndulo',lessons:[N3C1_1,N3C1_2,N3C1_3,N3C1_4,N3C1_5,N3C1_6]},
@@ -219,7 +219,7 @@ const LEVELS=[
    {title:'Clase 7 · Investigación radiestésica y profundización del diagnóstico',lessons:[N3L7a,N3L7b,N3L7c,N3L7d,N3L7e,N3L7f,N3L7g]},
    {title:'Clase 8 · Integración y profundización',lessons:[N3L8a,N3L8b,N3L8c,N3L8d,N3L8e,N3L8f,N3L8g,N3L8h]}
   ]},
- {n:4,id:'especializaciones',title:'Especializaciones en Radiestesia',mode:'live',dur:'4 especializaciones · 4 clases y 1 mes cada una',status:'locked',
+ {n:4,id:'especializaciones',title:'Especializaciones en Radiestesia',mode:'live',dur:'4 especializaciones · mes 5 · online en vivo',status:'locked',
   desc:'Cuatro especializaciones para trabajar temas profundos con la radiestesia: 4.1 Niño interior, 4.2 Vidas pasadas, 4.3 Terapia transgeneracional y 4.4 Limpieza uterina. Cada una es un curso aparte, con su propia insignia, y se abre cuando la Maestra te lo habilita.',
   modules:[
    {title:'4.1 · Niño interior',lessons:[N4N1a,N4N1b,N4N1c,N4N1d,N4N1e,N4N1f,N4N1g,N4N1h,N4N1i,N4N1j,N4N2a,N4N2b,N4N2c,N4N2d,N4N2e,N4N2f,N4N2g,N4N2h,N4N2i,N4N2j,N4N3a,N4N3b,N4N3c,N4N3d,N4N3e,N4N3f,N4N3g,N4N3h,N4N3i,N4N4a,N4N4b,N4N4c,N4N4d,N4N4e,N4N4f,N4N4g,N4N4h,N4N4i]},
@@ -227,8 +227,13 @@ const LEVELS=[
    {title:'4.3 · Terapia transgeneracional',lessons:[N4T1a,N4T1b,N4T1c,N4T1d,N4T1e,N4T1f,N4T1g,N4T1h,N4T1i,N4T2a,N4T2b,N4T2c,N4T2d,N4T2e,N4T2f,N4T2g,N4T2h,N4T2i,N4T3a,N4T3b,N4T3c,N4T3d,N4T3e,N4T3f,N4T3g,N4T3h,N4T3i,N4T4a,N4T4b,N4T4c,N4T4d,N4T4e,N4T4f,N4T4g,N4T4h,N4T4i,N4T4j]},
    {title:'4.4 · Limpieza uterina',lessons:[N4U1a,N4U1b,N4U1c,N4U1d,N4U1e,N4U1f,N4U1g,N4U1h,N4U1i,N4U2a,N4U2b,N4U2c,N4U2d,N4U2e,N4U2f,N4U2g,N4U2h,N4U2i,N4U3a,N4U3b,N4U3c,N4U3d,N4U3e,N4U3f,N4U3g,N4U3h,N4U3i,N4U4a,N4U4b,N4U4c,N4U4d,N4U4e,N4U4f,N4U4g,N4U4h,N4U4i,N4U4j]}
   ]},
- {n:5,id:'tarot',title:'Tarot Terapéutico: El Camino del Ser',mode:'live',dur:'16 clases · 4 meses · online en vivo',status:'locked',
-  desc:'El tarot como herramienta terapéutica de autoconocimiento. Cierra tu formación como Terapeuta Holístico Integral.',
+ // Nivel 5 de la formación desde dic 2026. Se abre con el código 6 (acc): el 5 sigue siendo el acceso al Tarot de quienes ya lo tienen.
+ {n:5,acc:6,id:'integracion',title:'Integración y práctica',mode:'live',dur:'Mes 6 · online en vivo',status:'locked',
+  desc:'El cierre de tu formación: integras todo lo aprendido, practicas con consultantes con el acompañamiento de Karen y preparas tu certificación en Radiestesia y Sanación del Alma.',
+  modules:[{title:'Mes 6 · Integración y práctica',lessons:[L('Las clases de este nivel se publican aquí al llegar al mes 6','—',[],[])]}]},
+ // Tarot: ya no se ofrece (dic 2026). Solo lo ve quien ya tiene el Nivel 5 abierto (cuenta.js lo quita a las demás); extra = curso aparte, fuera de la formación.
+ {n:5,extra:1,id:'tarot',title:'Tarot Terapéutico: El Camino del Ser',mode:'live',dur:'16 clases · curso aparte · online en vivo',status:'locked',
+  desc:'El tarot como herramienta terapéutica de autoconocimiento. Es un curso aparte que ya tienes: conservas todas sus clases y tu avance.',
   modules:[
    {title:'Clase 1 · Introducción y El Loco',lessons:[N5L1a,N5L1b,N5L1c,N5L1d,N5L1e,N5L1f]},
    {title:'Clase 2 · Voluntad, intuición y creación',lessons:[N5L2a,N5L2b,N5L2c,N5L2d,N5L2e,N5L2f]},
@@ -259,10 +264,11 @@ const BADGES=[
  {id:'b4a',lvl:4,name:'Vidas Pasadas',sub:'Especialización · Nivel 4',hue:'#4f7fb0'},
  {id:'b4b',lvl:4,name:'Linaje Sanado',sub:'Especialización · Terapia transgeneracional',hue:'#a0654f'},
  {id:'b4d',lvl:4,name:'Útero Sagrado',sub:'Especialización · Limpieza uterina',hue:'#b5607a'},
- {id:'b5',lvl:5,name:'Camino del Ser',sub:'Nivel 5 · Tarot Terapéutico',hue:'#3b6d74'}
+ {id:'b6',lvl:5,lv:'integracion',name:'Integración y Práctica',sub:'Nivel 5 · Integración y práctica',hue:'#3b6d74'},
+ {id:'b5',lvl:5,lv:'tarot',name:'Camino del Ser',sub:'Curso de Tarot Terapéutico',hue:'#6b4f8a'}
 ];
 
-/* tienda del aula: los productos de Casa Muladhara (los mismos de la página web y el mazo de tarot) */
+/* tienda del aula: los productos de Casa Muladhara (los mismos de la página web; el mazo de tarot solo lo ve quien tiene el curso de Tarot) */
 const SHOP=[
  {id:'spray',name:'Spray Áurico de salvia, romero y lavanda',tag:'Spray · 30 ml',price:'$6.990',unit:'CLP · 30 ml',img:'assets/img/c6ce786100.webp',
   alt:'Spray Áurico de 30 ml con la etiqueta verde y crema de Casa Muladhara',
@@ -328,12 +334,12 @@ const FAQ={
  clases:{name:'Clases en vivo',ic:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/>',q:[
   ['¿Dónde entro a la clase en vivo?','En Calendario, el botón "Entrar a la clase" se activa 15 minutos antes de comenzar.'],
   ['No pude asistir, ¿dónde queda la grabación?','Cada clase queda grabada dentro de su nivel en Mi formación, normalmente el mismo día.'],
-  ['¿Cómo hago una pregunta sobre una clase?','Dentro de cada clase está la pestaña "Preguntas". La Maestra Holística responde ahí para que todas aprendan.']]},
+  ['¿Cómo hago una pregunta sobre una clase?','Dentro de cada clase está la pestaña "Preguntas". La Maestra responde ahí para que todas aprendan.']]},
  pagos:{name:'Pagos e inscripciones',ic:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/>',q:[
   ['¿Puedo pagar en cuotas?','Sí, cada nivel se puede pagar en cuotas. El detalle aparece al inscribirte.'],
   ['¿Cómo me inscribo al siguiente nivel?','Cuando completes un nivel aparecerá el botón "Inscribirme" en el siguiente. Si eres alumna de la formación completa se desbloquea solo.']]},
  cert:{name:'Insignias y certificados',ic:'<circle cx="12" cy="9" r="6"/><path d="m9 14-2 7 5-3 5 3-2-7"/>',q:[
   ['¿Cuándo recibo mi insignia?','Al completar todas las clases y la práctica final de un nivel. Aparece de inmediato en Insignias y te llega un correo.'],
-  ['¿Cómo obtengo el certificado de Terapeuta Holístico Integral?','Al completar los cinco niveles, incluidas las cuatro especializaciones del Nivel 4. Podrás descargarlo en PDF desde Insignias.'],
+  ['¿Cómo obtengo el certificado de Radiestesia y Sanación del Alma?','Al completar los cinco niveles de la formación, incluidas las cuatro especializaciones del Nivel 4. Podrás descargarlo en PDF desde Insignias.'],
   ['¿Puedo compartir mi insignia en redes?','Sí, cada insignia tiene un botón para compartirla en Instagram, Facebook o LinkedIn.']]}
 };

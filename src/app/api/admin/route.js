@@ -48,7 +48,7 @@ export async function POST(request) {
       const u = await auth().getUser(user.uid);
       await auth().setCustomUserClaims(user.uid, { ...(u.customClaims || {}), admin: true });
       await db().doc(`users/${user.uid}`).set({
-        uid: user.uid, email, displayName: u.displayName || 'Maestra Holística', role: 'admin',
+        uid: user.uid, email, displayName: u.displayName || 'Maestra de Radiestesia y Sanación del Alma', role: 'admin',
         createdAt: FieldValue.serverTimestamp(), lastLogin: FieldValue.serverTimestamp(),
       }, { merge: true });
       return json({ admin: true, verified: true, fresh: true });

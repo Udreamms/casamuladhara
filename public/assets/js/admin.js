@@ -34,7 +34,7 @@ const levelOfKey = (key) => LEVELS.find((l) => String(key).startsWith(l.id + '_'
 const UNITS = [
   { n: 1, t: 'Péndulo Hebreo' }, { n: 2, t: 'Limpieza de casas y espacios' }, { n: 3, t: 'Radiestesia y Sanación del Alma' },
   { n: 41, t: 'Niño interior' }, { n: 42, t: 'Vidas pasadas' }, { n: 43, t: 'Terapia transgeneracional' }, { n: 44, t: 'Limpieza uterina' },
-  { n: 5, t: 'Tarot Terapéutico' },
+  { n: 5, t: 'Tarot Terapéutico (curso anterior)' },
 ];
 const lvName = (n) => (n > 10 ? `${Math.floor(n / 10)}.${n % 10}` : String(n));
 // "Nivel 4.2" para una clase del Nivel 4 (cada módulo es un curso), "Nivel 3" para las demás
@@ -199,6 +199,8 @@ const data = {
 
 // ---------- Vista ----------
 const S = { view: 'inicio', leadSel: new Set(), crmVista: 'embudo', crmProg: '', crmQ: '', crmOrigen: '', crmSeg: false, crmDesc: false, crmSinCuenta: false, crmEtapa: '', crmReserva: '', crmPost: false, crmBF: false, crmSinBv: false, crmReplay: false, crmTag: '', crmRango: '', crmMetrica: 'origen', fichaTab: 'resumen', crmLista: '', clicOrden: 'recientes', q: '', open: null, filter: 'todas', lvOpen: {}, fq: '', cls: null, ansWho: '', ansLv: 0 };
+// Envíos y «Clases gratis del aula» eran de las clases gratis: se ocultan del menú desde dic 2026 (el código sigue)
+const NAV_OCULTA = ['envios', 'gratis'];
 const NAV = [
   ['inicio', 'Inicio', '<path d="M4 11 12 4l8 7v9H4z"/><path d="M10 20v-6h4v6"/>'],
   ['--', 'CRM'],
@@ -415,6 +417,11 @@ const LEAD_PROGS = [['clase-pendulo', 'Clase gratis Péndulo', ['clase-pendulo']
 // Programas pagos (se pagan por fuera con Karen, salvo la Formación completa, que también se detecta por Stripe) y los que se pueden sumar a una persona
 const PROG_PAGOS = [['pendulo', 'Curso Péndulo'], ['tarot', 'Curso Tarot'], ['formacion', 'Formación completa']];
 const PROG_AGREGAR = [['clase-pendulo', 'Clase gratis Péndulo'], ['clase-tarot', 'Clase gratis Tarot'], ...PROG_PAGOS];
+// Desde dic 2026 (decisión de la dueña) ya no hay Tarot, clases gratis ni Sala Abierta. Se OCULTAN, no se borran: las fichas, sus etapas y sus datos siguen
+// igual (se ven en «Todos») y las listas de arriba se usan para leer lo que ya existe. Solo dejan de ofrecerse como pestaña, programa nuevo, producto o tipo de clase.
+const OCULTOS = new Set(['clase-pendulo', 'clase-tarot', 'tarot', 'curso-tarot', 'sala']);
+const visible = ([k]) => !OCULTOS.has(k);
+const LEAD_PROGS_VISIBLES = LEAD_PROGS.filter(visible);
 const PROG_CORTO = { 'clase-pendulo': 'Clase Péndulo', 'clase-tarot': 'Clase Tarot', pendulo: 'Curso Péndulo', tarot: 'Curso Tarot', formacion: 'Formación', sala: 'Sala', terapias: 'Terapias', meditacion: 'Meditación', regalo: 'Portada', 'cuenta-gratis': 'Cuenta gratis', whatsapp: 'WhatsApp' };
 const esClase = (f) => f === 'clase-pendulo' || f === 'clase-tarot';
 const esPago = (f) => ['pendulo', 'tarot', 'formacion'].includes(f);
@@ -643,7 +650,7 @@ const metricasHTML = () => {
   const motivos = new Map();
   ps.forEach((p) => p.leads.forEach((l) => { if (l.status === 'descartado') { const m = l.motivo || '(sin motivo)'; motivos.set(m, (motivos.get(m) || 0) + 1); } }));
   const chip = (attr, v, t, on) => `<button class="chip" ${attr}="${esc(v)}" aria-pressed="${on}">${t}</button>`;
-  const porProg = LEAD_PROGS.map(([k, t, fs]) => { const prog = [k, t, fs], mias = ps.filter((p) => tieneProg(p, prog)); const cuenta = (e) => mias.filter((p) => bucketEtapa(etapaEn(p, prog)) === e).length; return `<tr><td><b>${esc(t)}</b></td><td>${mias.length}</td>${LEAD_STATES.map(([e]) => `<td>${cuenta(e)}</td>`).join('')}</tr>`; }).join('');
+  const porProg = LEAD_PROGS_VISIBLES.map(([k, t, fs]) => { const prog = [k, t, fs], mias = ps.filter((p) => tieneProg(p, prog)); const cuenta = (e) => mias.filter((p) => bucketEtapa(etapaEn(p, prog)) === e).length; return `<tr><td><b>${esc(t)}</b></td><td>${mias.length}</td>${LEAD_STATES.map(([e]) => `<td>${cuenta(e)}</td>`).join('')}</tr>`; }).join('');
   return `<div class="filters">${chip('data-crm-metrica', 'origen', 'Por origen', por === 'origen')}${chip('data-crm-metrica', 'campania', 'Por campaña', por === 'campania')}${chip('data-crm-metrica', 'anuncio', 'Por anuncio', por === 'anuncio')}
     <select id="crm-rango" aria-label="Periodo" style="border-radius:999px"><option value="">Todo el tiempo</option><option value="30" ${S.crmRango === '30' ? 'selected' : ''}>Últimos 30 días</option><option value="7" ${S.crmRango === '7' ? 'selected' : ''}>Últimos 7 días</option></select></div>
   <section class="card panel"><h3>De dónde llegan y hasta dónde avanzan</h3><p class="muted" style="font-size:.84rem;margin:0">Cuenta personas según su primer registro y la etapa más avanzada que alcanzaron. Las descartadas solo cuentan como registradas.</p>
@@ -830,7 +837,7 @@ V.interesadas = () => {
     ${prog && esClase(prog[0]) ? `<button type="button" class="chip" data-crm-replay aria-pressed="${!!S.crmReplay}" title="Personas de clases ya terminadas a las que todavía no se les envió el replay">Falta el replay (${base.filter((p) => tracksEn(p, prog).some((l) => replayPorEnviar(l, p))).length})</button>` : ''}
     ${prog ? `<button type="button" class="chip" data-crm-bv aria-pressed="${!!S.crmSinBv}" title="Personas a las que todavía no se les da la bienvenida (sin contar descartadas)">Sin bienvenida (${base.filter((p) => etapaVista(p) !== 'descartado' && !bienvenidaEn(p, prog)).length})</button>` : ''}
     ${hayFiltro ? '<button type="button" class="link" data-crm-kpi="todos">Quitar filtros</button>' : ''}</div>`;
-  const tabs = `<nav class="crm-tabs" aria-label="Programas">${[['', 'Todos', todas.length], ...LEAD_PROGS.map(([k, t, fs]) => [k, t, todas.filter((p) => tieneProg(p, [k, t, fs])).length])].map(([k, t, n]) => `<button type="button" data-crm-prog="${esc(k)}" aria-pressed="${(S.crmProg || '') === k}">${esc(t)}<span class="n">${n}</span></button>`).join('')}</nav>`;
+  const tabs = `<nav class="crm-tabs" aria-label="Programas">${[['', 'Todos', todas.length], ...LEAD_PROGS_VISIBLES.map(([k, t, fs]) => [k, t, todas.filter((p) => tieneProg(p, [k, t, fs])).length])].map(([k, t, n]) => `<button type="button" data-crm-prog="${esc(k)}" aria-pressed="${(S.crmProg || '') === k}">${esc(t)}<span class="n">${n}</span></button>`).join('')}</nav>`;
   const controles = `${ofertaBanner()}${cuposHTML() ? `<div class="cupos">${cuposHTML()}</div>` : ''}${kpis}${barra}${tabs}`;
   const tagsPills = (p) => !FUNC.etiquetas ? '' : p.tags.filter((t) => t !== TAG_BIENVENIDA).map((t) => `<span class="pill pres">${esc(t)}</span>`).join(' ');
 
@@ -880,7 +887,7 @@ function pedirProgramasPago(p, opciones = {}) {
     const fin = (v) => { if (listo) return; listo = true; $('#dlg').removeEventListener('close', alCerrar); resolve(v); };
     dialog(`<span class="eyebrow">${opciones.etapa ? 'Pasar a un curso' : 'Inscrita'}</span><h3>${esc(p.nombre)}</h3>
     <p class="muted" style="font-size:.88rem;margin:6px 0 12px">${opciones.etapa ? '¿A qué programa pasa? Entra a su pipeline como «Interesada» y desde ahí tú la mueves.' : '¿A qué programa pago se inscribió? Se agrega a ese programa como inscrita.'} Es la misma persona, no se duplica. Si son varios, marca todos.</p>
-    <form id="pp-form" style="display:grid;gap:10px">${PROG_PAGOS.map(([k, t]) => `<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="pp" value="${k}" ${opciones.etapa && ya.has(k) ? 'disabled' : ''}> ${esc(t)}${ya.has(k) ? ' <span class="muted">(ya está en este programa)</span>' : ''}</label>`).join('')}
+    <form id="pp-form" style="display:grid;gap:10px">${PROG_PAGOS.filter(visible).map(([k, t]) => `<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="pp" value="${k}" ${opciones.etapa && ya.has(k) ? 'disabled' : ''}> ${esc(t)}${ya.has(k) ? ' <span class="muted">(ya está en este programa)</span>' : ''}</label>`).join('')}
     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary btn-sm">Confirmar</button>${opciones.etapa ? '' : '<button type="button" class="btn btn-ghost btn-sm" id="pp-skip">Marcar sin elegir programa</button>'}<button type="button" class="btn btn-ghost btn-sm" id="pp-no">Cancelar</button></div></form>`);
     $('#dlg').addEventListener('close', alCerrar);
     $('#pp-form').onsubmit = (e) => {
@@ -1190,7 +1197,7 @@ function leadFicha(id) {
       ${esClase(l.form) ? `<button type="button" class="btn btn-ghost btn-sm" data-pasar="${esc(l.id)}">Pasar a un curso →</button>` : ''}
       <button type="button" class="btn btn-ghost btn-sm" style="color:#b8402f;border-color:#e3b8ae" data-trk-del="${esc(l.id)}" title="Borra solo este programa de la persona">${l.desdeForm ? '↩ Deshacer: no pasó a este programa' : '↩ Quitar de este programa'}</button></div>`;
   };
-  const faltan = PROG_AGREGAR.filter(([f]) => !formas.has(f));
+  const faltan = PROG_AGREGAR.filter(visible).filter(([f]) => !formas.has(f));
   const cuenta = p.alumna
     ? `<div class="pg"><b>Cuenta en el aula</b><span style="font-size:.88rem">${esc(nameOf(p.alumna))} · ${esc(payState(p.alumna)[1])}</span><button type="button" class="btn btn-ghost btn-sm" data-lead-alumna="${esc(p.alumna.id)}">Ver su ficha</button></div>`
     : `<div class="pg" style="${esInscrita(etapaDe(p)) ? 'border-color:#e3b8ae' : ''}"><b>Cuenta en el aula</b><span style="font-size:.86rem;color:${esInscrita(etapaDe(p)) ? '#b8402f' : 'inherit'}">Aún no tiene cuenta.${esInscrita(etapaDe(p)) ? ' Ya está inscrita: pídele que la cree.' : ''}</span><span class="muted" style="font-size:.78rem">Si la creó con otro correo, corrígelo a la izquierda para que se unan.</span></div>`;
@@ -1665,7 +1672,7 @@ const bloqueReserva = (l, p) => {
         <button type="button" class="link" style="color:#b8402f;justify-self:start" data-reserva="${id}|deshacer">Deshacer reserva</button>`}</div>`;
 };
 // ---------- Registrar pago (Mercado Pago y terapias no avisan solas): queda anotado y se manda la compra a Meta ----------
-const PAGO_PRODUCTOS = [['curso-pendulo', 'Curso Péndulo Hebreo', 'CLP', 69900], ['curso-tarot', 'Curso Tarot Terapéutico', 'USD', 140], ['terapia', 'Sesión de terapia con Karen', 'USD', 35], ['formacion', 'Formación', 'USD', ''], ['otro', 'Otro pago', 'CLP', '']];
+const PAGO_PRODUCTOS = [['curso-pendulo', 'Curso Péndulo Hebreo', 'CLP', 69900], ['curso-tarot', 'Curso Tarot Terapéutico', 'USD', 140], ['terapia', 'Sesión de terapia con Karen', 'USD', 35], ['formacion', 'Formación', 'CLP', ''], ['otro', 'Otro pago', 'CLP', '']];
 const bloquePagos = (l) => {
   const pagos = [...(l.pagos || [])].filter((g) => g.monto != null).sort((a, b) => (a.t || 0) - (b.t || 0));
   const nom = (g) => (PAGO_PRODUCTOS.find((x) => x[0] === g.producto) || [])[1] || (g.tipo === 'saldo' ? 'Saldo' : 'Pago');
@@ -1674,10 +1681,10 @@ const bloquePagos = (l) => {
 };
 function abrirPago(tid) {
   const l = (A.leads || []).find((x) => x.id === tid); if (!l) return;
-  const def = l.form === 'terapias' ? 'terapia' : l.clase === 'tarot' ? 'curso-tarot' : 'curso-pendulo', clave = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
+  const def = l.form === 'terapias' ? 'terapia' : l.form === 'formacion' ? 'formacion' : l.clase === 'tarot' ? 'curso-tarot' : 'curso-pendulo', clave = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
   const d0 = PAGO_PRODUCTOS.find((x) => x[0] === def);
   dialog(`<h3>Registrar pago</h3><p class="muted" style="font-size:.88rem">Para pagos de Mercado Pago, transferencias o terapias, que no avisan solos. Queda anotado y se informa la compra a Meta (una sola vez).</p>
-    <form id="pg-form" style="display:grid;gap:12px;margin-top:10px"><label style="display:grid;gap:4px;font-size:.85rem">Producto<select id="pg-prod">${PAGO_PRODUCTOS.map(([k, t]) => `<option value="${k}" ${k === def ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></label>
+    <form id="pg-form" style="display:grid;gap:12px;margin-top:10px"><label style="display:grid;gap:4px;font-size:.85rem">Producto<select id="pg-prod">${PAGO_PRODUCTOS.filter((x) => visible(x) || x[0] === def).map(([k, t]) => `<option value="${k}" ${k === def ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></label>
     <div style="display:grid;grid-template-columns:2fr 1fr;gap:10px"><label style="display:grid;gap:4px;font-size:.85rem">Monto pagado<input type="number" id="pg-monto" min="1" step="any" value="${d0[3]}" inputmode="decimal"></label>
     <label style="display:grid;gap:4px;font-size:.85rem">Moneda<select id="pg-mon"><option value="CLP" ${d0[2] === 'CLP' ? 'selected' : ''}>CLP</option><option value="USD" ${d0[2] === 'USD' ? 'selected' : ''}>USD</option></select></label></div>
     <p class="muted" style="font-size:.8rem;margin:0">Si es un curso, la persona pasa a «Pagó completo» (en una clase gratis, a «Inició programa»).</p>
@@ -1920,7 +1927,7 @@ V.clases = () => {
         ${FUNC.palabraAsistencia ? f('palabra', 'Palabra de asistencia por defecto', 'text', 'se define en cada clase del Calendario') : ''}${f('ventanaAntes', 'Ventana: minutos antes de la clase', 'number', String(b.ventanaAntes), 'min="0" max="240"')}${f('ventanaDespues', 'Ventana: minutos después del inicio', 'number', String(b.ventanaDespues), 'min="0" max="240"')}</div>
       <label class="cfg-f"><b>Texto de la oferta</b><textarea data-cfg="${clase}.texto" rows="4" maxlength="1500" placeholder="Lo que se muestra junto a la fecha límite en la página del replay">${esc(o.texto || '')}</textarea></label></section>`;
   };
-  return `${head}<form id="cfg-form" style="display:grid;gap:16px">${c('pendulo')}${c('tarot')}<div style="position:sticky;bottom:0;padding:12px 0;background:var(--bg)"><button class="btn btn-primary">Guardar clases y ofertas</button></div></form>`;
+  return `${head}<form id="cfg-form" style="display:grid;gap:16px">${c('pendulo')}<div hidden>${c('tarot')}</div><div style="position:sticky;bottom:0;padding:12px 0;background:var(--bg)"><button class="btn btn-primary">Guardar clases y ofertas</button></div></form>`;
 };
 async function guardarClases(form) {
   const v = {}, pon = (el) => { const [clase, k] = el.dataset.cfg.split('.'); (v[clase] ||= {})[k] = el.type === 'checkbox' ? el.checked : el.value.trim(); };
@@ -2016,7 +2023,7 @@ V.inicio = () => {
   const fechaHoy = diaLargoTxt(hoy);
   return `<div class="ini"><header class="ini-head"><div><h1>¡${saludo}, ${esc(nombre)}! <span class="ini-ola">👋</span></h1><p class="muted">Aquí tienes el resumen de tu academia.</p></div><span class="ini-fecha">${ico('calendario')}${esc(fechaHoy.charAt(0).toUpperCase() + fechaHoy.slice(1))}<i class="ini-chev">⌄</i></span></header>
     <section class="ini-stats">${stat(ico('alumnas'), A.students.length, 'Alumnas activas', '', 'data-go="alumnas"', false, 'c1')}${stat(ico('interesadas'), A.leads ? nuevas7 : '…', 'Interesadas nuevas · 7 días', `${delta(nuevasDia)}${spark(nuevasDia)}`, 'data-go="interesadas"', false, 'c2')}${FUNC.reserva ? stat(ico('pagos'), A.leads ? pagadas.length : '…', 'Reservas pagadas del mes', spark(pagDia), 'data-go="interesadas"', false, 'c3') : stat(ico('interesadas'), porContactar, 'Por contactar', '', 'data-go="interesadas"', false, 'c3')}${stat(ico('whatsapp'), sinLeer, 'Mensajes pendientes', '', 'data-go="whatsapp"', sinLeer > 0, 'c4')}</section>
-    <section class="ini-bloque"><h2 class="ini-h"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg>Accesos rápidos</h2><div class="ini-rapidos">${rapido('interesadas', 'Ver interesadas', 'data-go="interesadas"')}${rapido('envios', 'Enviar mensaje', 'data-go="envios"')}${rapido('calendario', 'Programar clase', 'data-go="calendario"')}${rapido('clases', 'Crear oferta', 'data-go="clases"')}${rapido('whatsapp', 'Abrir WhatsApp', 'data-go="whatsapp"')}${rapido('gratis', 'Clases gratis del aula', 'data-go="gratis"')}</div></section>
+    <section class="ini-bloque"><h2 class="ini-h"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg>Accesos rápidos</h2><div class="ini-rapidos">${rapido('interesadas', 'Ver interesadas', 'data-go="interesadas"')}${rapido('calendario', 'Programar clase', 'data-go="calendario"')}${rapido('clases', 'Crear oferta', 'data-go="clases"')}${rapido('whatsapp', 'Abrir WhatsApp', 'data-go="whatsapp"')}</div></section>
     <div class="ini-dos">
       <section class="card panel"><div class="panel-h"><h3 class="ini-t"><span class="ini-alerta">!</span>Tareas que requieren tu atención</h3></div>${!A.leads ? '<p class="muted">Cargando…</p>' : pend.length ? `<ul class="ini-lista">${pend.join('')}</ul>` : '<p class="muted" style="margin:0">Todo al día. No hay nada urgente por atender.</p>'}</section>
       <section class="card panel"><div class="panel-h"><h3 class="ini-t"><svg class="ini-pulso" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Actividad reciente</h3><button class="link" data-go="interesadas">Ver todas →</button></div>${recientes.length ? `<ul class="ini-act">${recientes.map((x) => `<li><span class="ini-ico">${ico(x.icono)}</span><span class="ini-tarea-t"><b>${x.titulo}</b><small>${esc(x.det)}</small></span><span class="ini-hace">${hace(x.t)}</span></li>`).join('')}</ul>` : '<p class="muted" style="margin:0">Cuando lleguen interesadas, reservas o llamadas, las verás aquí.</p>'}</section>
@@ -2474,7 +2481,7 @@ V.calendario = () => {
   }
   return `${head}
   ${calTerapias(hoy)}
-  <div class="cal-legend">${Object.entries(CAL_TYPES).map(([, [n, c]]) => `<span style="--c:${c}">${esc(n)}</span>`).join('')}<span class="tent-leg">Borde punteado: por confirmar</span></div>
+  <div class="cal-legend">${Object.entries(CAL_TYPES).filter(visible).map(([, [n, c]]) => `<span style="--c:${c}">${esc(n)}</span>`).join('')}<span class="tent-leg">Borde punteado: por confirmar</span></div>
   <section class="card panel cal-main">
     <div class="cal-bar">
       <div class="cal-nav"><button class="btn btn-ghost btn-sm" data-cal-hoy>Hoy</button><button class="btn btn-ghost btn-sm" data-cal-nav="-1" aria-label="Anterior">←</button><button class="btn btn-ghost btn-sm" data-cal-nav="1" aria-label="Siguiente">→</button><h3 class="cal-title">${esc(calTitulo(v, ref))}</h3></div>
@@ -2496,7 +2503,7 @@ function calForm(e) {
   const v = e || { type: 'bloqueado', date: ymd(S.calRef || hoyCL()) };
   dialog(`<span class="eyebrow">Calendario</span><h3>${e ? 'Editar fecha' : 'Agregar fecha'}</h3>
   <form id="cal-form" class="cal-form">
-    <label><b>Tipo</b><select id="cf-type">${Object.entries(CAL_TYPES).map(([k, [n]]) => `<option value="${k}" ${v.type === k ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label>
+    <label><b>Tipo</b><select id="cf-type">${Object.entries(CAL_TYPES).filter(([k]) => visible([k]) || v.type === k).map(([k, [n]]) => `<option value="${k}" ${v.type === k ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label>
     <label><b>Título</b><input id="cf-title" maxlength="120" value="${esc(v.title || '')}" placeholder="Si lo dejas vacío, se usa el tipo"></label>
     <label><b>Fecha</b><input type="date" id="cf-date" required value="${esc(v.date || '')}"></label>
     <label><b>Hasta el día (opcional, varios días seguidos)</b><input type="date" id="cf-end" value="${esc(v.endDate || '')}"></label>
@@ -2587,9 +2594,9 @@ V.ajustes = () => `<div class="view-head"><div><span class="eyebrow">Portal de l
   <section class="card panel"><h3>Video de bienvenida</h3><p class="muted" style="margin:0;font-size:.88rem">Lo ven las cuentas gratis en Inicio. Pega el enlace de YouTube, Vimeo o Google Drive. Déjalo vacío para mostrar "Muy pronto".</p>
     <form id="wv-form" style="display:flex;gap:8px;flex-wrap:wrap"><input type="url" id="wv-url" placeholder="https://" value="${esc(A.config.welcomeVideo || '')}" style="flex:1;min-width:220px"><button class="btn btn-primary btn-sm">Guardar</button></form></section>
   <section class="card panel"><h3>Formación: próximo grupo</h3><p class="muted" style="margin:0;font-size:.88rem">La portada y la página /formacion muestran la fecha más cercana de tipo "Inicio de un grupo de formación" que tengas en el Calendario, con "cupos limitados". Cuando la fecha pasa, dejan de mostrarla solas.</p><button class="btn btn-ghost btn-sm" style="justify-self:start" data-go="calendario">Abrir el calendario</button></section>
-  <section class="card panel"><h3>Google Meet: terapias online</h3><p class="muted" style="margin:0;font-size:.88rem">El Meet de las clases gratis (Péndulo y Tarot) se carga en Clases y ofertas y no se muestra a las alumnas: ellas entran con su enlace personal (/entrar/código).</p>
+  <section class="card panel"><h3>Google Meet: terapias online</h3><p class="muted" style="margin:0;font-size:.88rem">El Meet de las clases se carga en Clases y ofertas y no se muestra a las alumnas: entran con su enlace personal (/entrar/código).</p>
     <form id="cl-form" style="display:grid;gap:10px"><label style="display:grid;gap:6px;font-size:.84rem"><b>Enlace de Google Meet · terapias online</b><input type="url" id="cl-terapias" placeholder="https://meet.google.com/abc-defg-hij" value="${esc(A.clases?.enlaceTerapias || '')}"></label><button class="btn btn-primary btn-sm" style="justify-self:start">Guardar</button></form></section>
-  <section class="card panel"><h3>Cursos: próximo inicio</h3><p class="muted" style="margin:0;font-size:.88rem">Las páginas /pendulo y /tarot muestran la fecha más cercana que tengas en el Calendario como "Curso Péndulo Hebreo Nivel 1" o "Grupo de Tarot Terapéutico".</p><button class="btn btn-ghost btn-sm" style="justify-self:start" data-go="calendario">Abrir el calendario</button></section>
+  <section class="card panel"><h3>Cursos: próximo inicio</h3><p class="muted" style="margin:0;font-size:.88rem">El Calendario guarda las fechas de los cursos ("Curso Péndulo Hebreo Nivel 1"). La página /pendulo ya no las muestra.</p><button class="btn btn-ghost btn-sm" style="justify-self:start" data-go="calendario">Abrir el calendario</button></section>
   <section class="card panel"><h3>Clases en vivo</h3><p class="muted" style="margin:0;font-size:.88rem">Las clases en vivo y sus grabaciones se programan dentro de cada clase del aula, donde ves el contenido.</p><a class="btn btn-ghost btn-sm" style="justify-self:start" href="/aula">Ir al aula</a></section>`;
 
 // Un solo manejador para todos los [data-go]: el menú se vuelve a pintar solo (p. ej. al llegar una alumna nueva) y sus botones siguen funcionando
@@ -2640,7 +2647,7 @@ function paintNav() {
   // Estando en la sección, lo que llegue mientras la miras cuenta como visto
   if (S.view === 'interesadas') marcarVisto('interesadas', Math.max(0, ...(A.leads || []).map((l) => l.createdAt || 0)));
   if (S.view === 'alumnas' || S.view === 'ficha') marcarVisto('alumnas', Math.max(0, ...A.students.map((u) => u.createdAt?.toMillis?.() || 0)));
-  $('#nav').innerHTML = NAV.map(([k, n, ic, c]) => { if (k === '--') return `<div class="nav-label">${n}</div>`; const cnt = c ? c() : 0; return `<button data-go="${k}" ${S.view === k || (S.view === 'ficha' && k === 'alumnas') || (S.view === 'clase' && k === 'formacion') ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24">${ic}</svg>${n}${cnt ? `<span class="count">${cnt}</span>` : ''}</button>`; }).join('');
+  $('#nav').innerHTML = NAV.filter(([k]) => !NAV_OCULTA.includes(k)).map(([k, n, ic, c]) => { if (k === '--') return `<div class="nav-label">${n}</div>`; const cnt = c ? c() : 0; return `<button data-go="${k}" ${S.view === k || (S.view === 'ficha' && k === 'alumnas') || (S.view === 'clase' && k === 'formacion') ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24">${ic}</svg>${n}${cnt ? `<span class="count">${cnt}</span>` : ''}</button>`; }).join('');
 }
 function render(top = true) {
   A._vin = null; A._per = null;
@@ -2993,7 +3000,7 @@ async function enter(u, auto = false) {
     data.leads().then(() => { paintNav(); if (S.view === 'inicio') render(false); }).catch((e) => console.warn('interesadas', e.message));
     data.cal().then(() => { if (S.view === 'inicio') render(false); }).catch((e) => console.warn('calendario', e.message));
     const p = (await getDoc(doc(db, 'users', u.uid))).data() || {};
-    start({ id: u.uid, ...p, displayName: p.displayName || 'Maestra Holística' });
+    start({ id: u.uid, ...p, displayName: p.displayName || 'Maestra de Radiestesia y Sanación del Alma' });
   } catch (e) { console.error(e); say(e.message || 'No pudimos abrir el portal. Inténtalo de nuevo.'); }
 }
 $('#lg-form').onsubmit = async (e) => {

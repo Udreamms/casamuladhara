@@ -14,15 +14,15 @@ const icLock='<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10"
 const photoCss=u=>typeof u==='string'&&/^https:\/\/[^\s"'()\\]+$/.test(u)?`background-image:url('${u}')`:'';
 const av=(p,big)=>{const ph=photoCss(p.photo);const sz=big?'':' sm';
   return p.karen?`<span class="av${sz} karen${ph?' ph':''}" style="${ph}">${ph?'':'MH'}</span>`:`<span class="av${sz}${ph?' ph':''}" style="--c:${p.c||'#f2c66d'};${ph}">${ph?'':esc(p.ini||'')}</span>`};
-const totalPct=()=>{const a=LEVELS.flatMap(allLessons);return Math.round(a.filter(x=>x.done).length/a.length*100)};
+const totalPct=()=>{const a=LEVELS.filter(l=>!l.extra).flatMap(allLessons);return Math.round(a.filter(x=>x.done).length/a.length*100)};
 
 function pathHTML(){
   return `<div class="path">${LEVELS.map(lv=>`<button class="lvl ${lv.status==='locked'?'locked':''}" data-open-level="${lv.id}">
-    <span class="n">${lv.n}</span><h3>${lv.title}</h3>
+    <span class="n">${lv.extra?'✦':lv.n}</span><h3>${lv.title}</h3>
     <div style="display:flex;gap:6px;flex-wrap:wrap">${statusPill(lv)}</div>
     ${lv.status!=='locked'?`<div class="bar"><i style="width:${pct(lv)}%"></i></div>`:''}
     <span class="meta">${lv.dur}</span></button>`).join('')}
-    <button class="lvl summit" data-go="insignias">${summitSVG()}<small>Certificación final</small><h3>Terapeuta Holístico Integral</h3></button></div>`;
+    <button class="lvl summit" data-go="insignias">${summitSVG()}<small>Certificación final</small><h3>Radiestesia y Sanación del Alma</h3></button></div>`;
 }
 
 /* ---------- vista gratis, clases en vivo y videos ---------- */
@@ -30,12 +30,14 @@ function pathHTML(){
 // cada alumna tiene sus propios niveles abiertos (p. ej. solo el Nivel 3)
 // el Nivel 4 son cuatro cursos con su propio número (41 = 4.1 … 44 = 4.4): tiene el Nivel 4 si tiene alguno
 const hasLv=n=>CM.isAdmin||S.lvls.has(n)||(n===4&&[41,42,43,44].some(x=>S.lvls.has(x)));
-const modOpen=(lv,i)=>lv.n===4?hasLv(41+i):hasLv(lv.n);
+// lv.acc: código de acceso cuando no es el número del nivel (el Nivel 5 nuevo se abre con 6; el 5 es el del Tarot)
+const lvAcc=lv=>lv.acc||lv.n;
+const modOpen=(lv,i)=>lv.n===4?hasLv(41+i):hasLv(lvAcc(lv));
 // y dentro de cada curso la Maestra abre clase por clase: la lección "Clase 2 · …" del 4.1 es la clase 412
 const lesClass=l=>Number((/^Clase (\d+)/.exec(l.t)||[])[1])||0;
 const clsOpen=(lv,i,l)=>lv.n!==4||CM.isAdmin||!CM.cls||!lesClass(l)||CM.cls.includes((41+i)*10+lesClass(l));
-const detailOpen=lv=>CM.isAdmin||S.paying||lv.n===1||hasLv(lv.n);
-const CTA_TXT='Comienza tu formación: 9 cuotas de 55 USD';
+const detailOpen=lv=>CM.isAdmin||S.paying||lv.n===1||hasLv(lvAcc(lv));
+const CTA_TXT='Comienza tu formación: 6 cuotas de $55.000';
 const LIVE_OPEN_MIN=15;
 const liveOf=key=>CM.agenda.find(a=>a.id===key);
 const liveEnd=a=>a.start.toMillis()+(a.durationMin||90)*60000;

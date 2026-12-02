@@ -23,11 +23,11 @@ function resumePoint(){
 // estados de nivel e insignias salen del avance real de la alumna
 function refreshDerived(){
   S.paying=CM.isAdmin||CM.profile.plan==='completo'||(CM.profile.plan==='mensual'&&CM.profile.paymentStatus==='ok');
-  LEVELS.forEach(lv=>{lv.status=!hasLv(lv.n)?'locked':(pct(lv)===100?'done':'progress')});
+  LEVELS.forEach(lv=>{lv.status=!hasLv(lvAcc(lv))?'locked':(pct(lv)===100?'done':'progress')});
   const marked=CM.profile.accessUpdatedAt&&CM.profile.accessUpdatedAt.toDate?fmtDay(CM.profile.accessUpdatedAt.toDate()):'hoy';
   const lastDone=lv=>{let t=0;lv.modules.forEach((m,i)=>m.lessons.forEach((l,j)=>{const d=CM.doneAt[lv.id+'_'+i+'_'+j];if(d&&d.toMillis)t=Math.max(t,d.toMillis())}));return t?fmtDay(new Date(t)):marked};
   BADGES.forEach(b=>{
-    const lv=LEVELS.find(l=>l.n===b.lvl);
+    const lv=b.lv?LEVELS.find(l=>l.id===b.lv):LEVELS.find(l=>l.n===b.lvl);if(!lv)return;
     let ok;
     if(b.lvl===4){const idx={b4c:0,b4a:1,b4b:2,b4d:3}[b.id];ok=lv.modules[idx].lessons.every(l=>l.done)}
     else ok=pct(lv)===100;
@@ -103,16 +103,19 @@ window.cmStart=async function(cm){
   // los datos de ejemplo del diseño original no se muestran: todo parte en blanco y se llena con su avance real
   // los niveles que la Maestra marcó como completados (alumnas que los hicieron antes de la plataforma) salen terminados
   const completed=new Set(Array.isArray(cm.profile.completedLevels)?cm.profile.completedLevels.map(Number):[]);
-  LEVELS.forEach(lv=>lv.modules.forEach((m,i)=>{const full=completed.has(lv.n===4?41+i:lv.n);m.lessons.forEach((l,j)=>{l.done=full||!!cm.progress[lv.id+'_'+i+'_'+j]})}));
+  LEVELS.forEach(lv=>lv.modules.forEach((m,i)=>{const full=completed.has(lv.n===4?41+i:lvAcc(lv));m.lessons.forEach((l,j)=>{l.done=full||!!cm.progress[lv.id+'_'+i+'_'+j]})}));
   // el contenido de las clases solo se descarga con acceso (middleware.js lo exige en el servidor)
   // el código de cada nivel usa piezas de los anteriores: se carga hasta el más alto, pero solo se abren los suyos
   if(cm.lvl>0)S.lvl=await loadCourse(cm.lvl);
   S.lvls=new Set(cm.lvls.filter(n=>(n>10?Math.floor(n/10):n)<=S.lvl));
+  // Desde dic 2026 el Tarot ya no se ofrece: lo sigue viendo igual quien ya tiene el Nivel 5 abierto; a las demás (y a la Maestra) se les oculta
+  if(CM.isAdmin||!S.lvls.has(5)){const fuera=(arr,f)=>{for(let i=arr.length-1;i>=0;i--)if(f(arr[i]))arr.splice(i,1)};
+    fuera(LEVELS,l=>l.id==='tarot');fuera(BADGES,b=>b.lv==='tarot');fuera(SHOP,p=>p.id==='tarot');fuera(CHANNELS,c=>c.id==='n5');fuera(RES,r=>r.lvl===5)}
   restoreAnswers(cm.answers);
   refreshDerived();
   if(S.lvl<cm.lvl)toast('No se pudo cargar el contenido de las clases. Recarga la página.');
   if(cm.paid==='ok')toast('¡Gracias! Estamos confirmando tu pago; tu aula se actualiza en unos segundos.');
-  $('#me-sub').textContent=cm.isAdmin?'Maestra Holística':'Estudiante · Nivel '+Math.max(1,...LEVELS.filter(l=>l.status!=='locked').map(l=>l.n));
+  $('#me-sub').textContent=cm.isAdmin?'Maestra de Radiestesia y Sanación del Alma':'Estudiante · Nivel '+Math.max(1,...LEVELS.filter(l=>l.status!=='locked'&&!l.extra).map(l=>l.n));
   renderNotifs();
   cm.onPosts=()=>{POSTS=cm.posts;const a=document.activeElement;const typing=a&&/INPUT|TEXTAREA/.test(a.tagName)&&a.value;if(!typing&&['comunidad','inicio'].includes(S.view))render(false)};
   POSTS=cm.posts;
@@ -121,7 +124,8 @@ window.cmStart=async function(cm){
   if(dl){const [i,j]=(q.get('clase')||'').split('-').map(Number);const ok=dl.modules[i]&&dl.modules[i].lessons[j];
     S.level=dl.id;S.lesson=ok?[i,j]:[0,0];S.openMods[dl.id+S.lesson[0]]=true;S.tab='temas';S.view='curso'}
   // /aula?ver=gratis abre la sección de clases gratis (a ella apuntan el registro y la página del replay)
-  if(!dl&&q.get('ver')==='gratis')S.view='gratis';
+  // oculto desde dic 2026 (ya no hay clases gratis): ?ver=gratis abre el inicio
+  // if(!dl&&q.get('ver')==='gratis')S.view='gratis';
   $('#login').hidden=true;
   render();
 };
