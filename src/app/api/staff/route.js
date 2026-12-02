@@ -24,12 +24,12 @@ export async function POST(request) {
   try {
     // La cuenta del Staff existe una sola vez en Firebase Auth, sin correo, y siempre con el claim admin
     await auth().getUser(STAFF_UID).catch((e) => {
-      if (e.code === 'auth/user-not-found') return auth().createUser({ uid: STAFF_UID, displayName: 'Maestra Holística' });
+      if (e.code === 'auth/user-not-found') return auth().createUser({ uid: STAFF_UID, displayName: 'Maestra de Radiestesia y Sanación del Alma' });
       throw e;
     });
     await auth().setCustomUserClaims(STAFF_UID, { admin: true });
     await db().doc(`users/${STAFF_UID}`).set({
-      uid: STAFF_UID, displayName: 'Maestra Holística', role: 'admin', lastLogin: FieldValue.serverTimestamp(),
+      uid: STAFF_UID, displayName: 'Maestra de Radiestesia y Sanación del Alma', role: 'admin', lastLogin: FieldValue.serverTimestamp(),
     }, { merge: true });
     return json({ token: await auth().createCustomToken(STAFF_UID, { admin: true }) });
   } catch (e) {
